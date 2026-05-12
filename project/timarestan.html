@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/project/styles/app.css">
+    <link rel="stylesheet" href="/project/styles/fonts.css">
+    <link rel="stylesheet" href="/project/styles/register.css">
+    <title>آزمون روان‌شناختی | گویا</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f9f3e6 0%, #d4e6f1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 40, 60, 0.1);
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            border: 1px solid rgba(255, 245, 235, 0.7);
+        }
+
+        /* استایل لوگو */
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #f58b7a, #f9b9a4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 5px 10px rgba(245, 139, 122, 0.3);
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .logo-text {
+            font-size: 42px;
+            font-weight: 700;
+            color: #3a4e5e;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            font-family: "farsi-bold", "Vazir", sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3a4e5e;
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .description {
+            text-align: center;
+            color: #5b6f7e;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            border-bottom: 2px dashed #c7d9e5;
+            padding-bottom: 15px;
+        }
+        .question {
+            background: #ffffffd9;
+            border-radius: 25px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 12px rgba(173, 196, 210, 0.2);
+            border-right: 6px solid #f9b9a4;
+            transition: 0.2s;
+            font-family: "farsi-bold";
+        }
+        .question:hover {
+            background: #ffffff;
+            border-right-color: #f58b7a;
+        }
+        .question h3 {
+            margin-top: 0;
+            color: #2a4b5e;
+            font-size: 1.3em;
+            font-weight: 500;
+            font-family: "farsi-bold";
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            background: #f8fcff;
+            padding: 12px 18px;
+            border-radius: 30px;
+            border: 1px solid #d9e6f2;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-family: "farsi-medium";
+        }
+        .option:hover {
+            background: #f1e9e5;
+            border-color: #f9b9a4;
+        }
+        .option input[type="radio"] {
+            margin-left: 18px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #f58b7a;
+        }
+        .option label {
+            font-size: 1.05em;
+            cursor: pointer;
+            color: #2a4b5e;
+            flex: 1;
+        }
+        button {
+            background: #f9b9a4;
+            color: #2d4e62;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.3em;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s, transform 0.1s;
+            margin-top: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 16px #eacec2;
+        }
+        button:hover {
+            background: #f58b7a;
+            color: white;
+            transform: scale(1.02);
+        }
+        .result {
+            margin-top: 35px;
+            padding: 25px 20px;
+            border-radius: 40px;
+            background: #e4f2f0;
+            border-right: 6px solid #76b4b8;
+            text-align: center;
+            font-size: 1.7em;
+            font-weight: 500;
+            color: #1e5f6b;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+        .result span {
+            display: block;
+            font-size: 2.2em;
+            margin-top: 10px;
+            color: #b34646;
+            font-weight: 600;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #8399a8;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- لوگوی گویا -->
+        <div class="logo">
+            <div class="logo-icon"><img src="/project/images/circle-gouya.png" alt=""></div>
+        </div>
+
+        <h1>🌸 آزمون تیپ شخصیتی</h1>
+        <div class="description">با ۸ پاسخ، خودتان را بهتر بشناسید (همه سوالات الزامی است)</div>
+        
+        <form id="quizForm">
+            <!-- سوال ۱ -->
+            <div class="question">
+                <h3>۱. در جمع دوستان، معمولاً چه نقشی دارید؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" value="social" id="q1a" required>
+                        <label for="q1a">صحبت‌های دیگران را هدایت می‌کنم</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="analytical" id="q1b">
+                        <label for="q1b">بیشتر گوش می‌دهم و تحلیل می‌کنم</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="creative" id="q1c">
+                        <label for="q1c">ایده‌های جدید و خلاقانه می‌دهم</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="realistic" id="q1d">
+                        <label for="q1d">به جزئیات عملی و اجرایی توجه می‌کنم</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال ۲ -->
+            <div class="question">
+                <h3>۲. هنگام مواجهه با یک مشکل، اولین قدم شما چیست؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" value="analytical" id="q2a">
+                        <label for="q2a">بررسی منطقی و ریشه‌یابی</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="social" id="q2b">
+                        <label for="q2b">مشورت با دیگران</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="creative" id="q2c">
+                        <label for="q2c">فکر کردن به راه‌حل‌های غیرمعمول</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="realistic" id="q2d">
+                        <label for="q2d">جمع‌آوری اطلاعات و داده‌ها</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال ۳ -->
+            <div class="question">
+                <h3>۳. کدام یک از این فعالیت‌ها برای شما جذاب‌تر است؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" value="creative" id="q3a">
+                        <label for="q3a">نقاشی، موسیقی یا نویسندگی</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="analytical" id="q3b">
+                        <label for="q3b">شطرنج یا حل معما</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="social" id="q3c">
+                        <label for="q3c">گفتگو و دورهمی با دوستان</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="realistic" id="q3d">
+                        <label for="q3d">ورزش یا کارهای دستی</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال ۴ -->
+            <div class="question">
+                <h3>۴. از نظر دوستانتان، شما بیشتر شبیه کدام هستید؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" value="social" id="q4a">
+                        <label for="q4a">شخصی خونگرم و اجتماعی</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="analytical" id="q4b">
+                        <label for="q4b">شخصی منطقی و دقیق</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="creative" id="q4c">
+                        <label for="q4c">شخصی رویاپرداز و خلاق</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="realistic" id="q4d">
+                        <label for="q4d">شخصی عمل‌گرا و مسئول</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال ۵ -->
+            <div class="question">
+                <h3>۵. در یک پروژه گروهی، چه وظیفه‌ای را ترجیح می‌دهید؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" value="analytical" id="q5a">
+                        <label for="q5a">تحلیل داده‌ها و برنامه‌ریزی</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="social" id="q5b">
+                        <label for="q5b">هماهنگی بین اعضا و ارتباطات</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="creative" id="q5c">
+                        <label for="q5c">ارائه ایده‌های نوآورانه</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="realistic" id="q5d">
+                        <label for="q5d">اجرا و پیگیری عملی کارها</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال ۶ -->
+            <div class="question">
+                <h3>۶. هنگام خرید، بیشتر به چه چیزی توجه می‌کنید؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" value="realistic" id="q6a">
+                        <label for="q6a">کیفیت و کارایی</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="creative" id="q6b">
+                        <label for="q6b">طراحی و ظاهر متفاوت</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="social" id="q6c">
+                        <label for="q6c">محبوبیت و نظرات دیگران</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="analytical" id="q6d">
+                        <label for="q6d">مشخصات فنی و مقایسه</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال ۷ -->
+            <div class="question">
+                <h3>۷. کدام یک از این جملات به شما نزدیک‌تر است؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" value="creative" id="q7a">
+                        <label for="q7a">"خارج از چارچوب فکر کن"</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="analytical" id="q7b">
+                        <label for="q7b">"همیشه به دنبال دلیل باش"</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="social" id="q7c">
+                        <label for="q7c">"با هم می‌توانیم بهتر انجامش دهیم"</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="realistic" id="q7d">
+                        <label for="q7d">"آنچه هست را ببین، نه آنچه را که می‌خواهی باشد"</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوال ۸ -->
+            <div class="question">
+                <h3>۸. در اوقات فراغت، چه کاری را بیشتر انجام می‌دهید؟</h3>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" value="social" id="q8a">
+                        <label for="q8a">دیدار با دوستان و خانواده</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="analytical" id="q8b">
+                        <label for="q8b">مطالعه یا یادگیری مهارت جدید</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="creative" id="q8c">
+                        <label for="q8c">انجام کار هنری یا ایده‌پردازی</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="realistic" id="q8d">
+                        <label for="q8d">ورزش، طبیعت‌گردی یا کار عملی</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="register-btn">ثبت نام و ارسال اطلاعات</button>
+        </form>
+
+        <div id="resultBox" class="result">
+            تیپ شخصیتی شما:
+            <span id="personalityType"></span>
+        </div>
+       
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const types = {
+                analytical: 'تحلیلگر',
+                social: 'اجتماعی',
+                creative: 'خلاق',
+                realistic: 'واقع‌بین'
+            };
+
+            let counts = {
+                analytical: 0,
+                social: 0,
+                creative: 0,
+                realistic: 0
+            };
+
+            let allAnswered = true;
+            for (let i = 1; i <= 8; i++) {
+                const radios = document.getElementsByName('q' + i);
+                let selected = null;
+                for (let radio of radios) {
+                    if (radio.checked) {
+                        selected = radio.value;
+                        break;
+                    }
+                }
+                if (selected) {
+                    counts[selected]++;
+                } else {
+                    allAnswered = false;
+                    break;
+                }
+            }
+
+            if (!allAnswered) {
+                alert('لطفاً به تمام ۸ سوال پاسخ دهید.');
+                return;
+            }
+
+            let maxType = null;
+            let maxCount = -1;
+            for (let type in counts) {
+                if (counts[type] > maxCount) {
+                    maxCount = counts[type];
+                    maxType = type;
+                }
+            }
+
+            document.getElementById('personalityType').textContent = types[maxType];
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

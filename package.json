@@ -1,0 +1,16 @@
+{
+  "name": "tamom-goya",
+  "version": "1.0.0",
+  "description": "مدارس هوشمند گویا - Node.js backend",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
