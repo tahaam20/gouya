@@ -48,7 +48,7 @@
             <!-- پیام‌ها در اینجا نمایش داده می‌شوند -->
         </div>
 
-        <form id="registration-form" action="process_register.php" method="POST">
+        <form id="registration-form" method="POST">
             <!-- بخش اطلاعات دانش آموز -->
             <div class="form-section">
                 <h2 class="section-title">اطلاعات دانش آموز</h2>
@@ -264,11 +264,50 @@
                 return;
             }
             
-            // اگر همه چیز درست بود، فرم ارسال می‌شود
-            showMessage('فرم با موفقیت ثبت شد. اطلاعات شما در حال پردازش است.', 'success');
-            
-            // در حالت واقعی، اینجا فرم به سرور ارسال می‌شود
-            // setTimeout(() => { this.submit(); }, 2000);
+            const form = this;
+            const submitBtn = form.querySelector('.register-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'در حال ارسال...';
+
+            const payload = {
+                full_name: document.getElementById('full_name').value.trim(),
+                father_name: document.getElementById('father_name').value.trim(),
+                birth_date: document.getElementById('birth_date').value,
+                national_code: nationalCode,
+                previous_school: document.getElementById('previous_school').value.trim(),
+                first_term_grade: grade,
+                home_phone: document.getElementById('home_phone').value.trim(),
+                father_mobile: fatherMobile,
+                mother_mobile: motherMobile,
+                home_address: document.getElementById('home_address').value.trim(),
+                living_with: document.querySelector('input[name="living_with"]:checked').value,
+                other_living_details: document.getElementById('other_living_details').value.trim(),
+            };
+
+            fetch('/api/registrations', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            })
+            .then(async (res) => {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.error || 'خطا در ثبت اطلاعات');
+                }
+                showMessage(data.message || 'ثبت‌نام با موفقیت انجام شد.', 'success');
+                form.reset();
+                document.getElementById('other_living_situation').style.display = 'none';
+                document.getElementById('terms').disabled = true;
+                document.getElementById('termsHint').textContent = 'برای فعال شدن تیک، لطفاً تا انتهای قوانین را مطالعه کنید.';
+                document.getElementById('termsHint').classList.remove('terms-hint--active');
+            })
+            .catch((err) => {
+                showMessage(err.message, 'error');
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ثبت نام و ارسال اطلاعات';
+            });
         });
 
         // تابع برای نمایش پیام
